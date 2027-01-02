@@ -816,6 +816,7 @@ const oldtown=()=>st.path4?st.path4==='old':false
 const hops4={xiang:'2 号线 → 人民东路换 6 号线',wuyi:'15:40 出馆，6 号线到文昌阁换 1 号线',tai:'五一大道向西，走北口',jia:'沿太平街南行至 28 号',dinner:'五一广场往西牌楼约 15 分钟',ifs:'沿五一商圈向东',huang:'从国金中心往南走',huo:'转入坡子街',wen:'往湘江边走，海信广场内',nan:'经黄兴南路往长郡中学',du:'沿湘江往南步行',dong:'约 1.6 公里，走累了打车',breakfast:'退房后先在酒店寄存行李',isle:'湘江中路坐 2 号线一站',hnu:'溁湾镇换 4 号线，湖南大学站出',lunch:'东方红广场往登高路',academy:'风雩亭附近右门进',aiwan:'从书院西门走到清风峡',home:'4 号线直达，取包先去溁湾镇'}
 const pair4={xiang:24,wuyi:6,tai:14,jia:17,dinner:1,ifs:18,huang:18,huo:4,wen:5,nan:19,du:13,dong:7,breakfast:14,hnu:16,lunch:26}
 function time4(k,n){const d=dText(k,n);return d[0]==='就在这里'?'同一地点':d[1]&&d[1].includes('分')?'走 '+d[1]:(d[0]||'看店铺')}
+const bar14=`<details class="hv10" id="bar14"><summary style="padding:16px 0;line-height:1.6"><b>江阁之后 · 黑水 Blackwater</b><br><small>想喝宇治风华，今晚就跳过东瓜山</small></summary><p>建议 21:00 左右看完江阁，打车向北到黄兴北路 89 号上城金都南栋 112 号。东瓜山在南边，两处都去会折返。若先逛潮宗街，从那里过去更顺。</p><p><b>宇治风华</b>　抹茶、凤梨、白酒。先有果酸，后有茶香，有人觉得白酒味明显。两人先试一杯，想少甜先问调酒师。探店人均每杯约 ¥85–90，今晚酒单、价格、余位和营业时间出发前确认。</p><p>有客人提到室内有人吸烟、音乐偏电子。怕烟先问座位。地铁可到培元桥 2 口，走到小区约 360 米。</p><div class="acts"><a href="https://uri.amap.com/search?keyword=黑水Blackwater&amp;city=长沙" target="_blank" rel="noopener">高德查店 ↗</a><a href="https://ditu.amap.com/place/B02DB07KDI" target="_blank" rel="noopener">看上城金都 ↗</a></div><div class="acts"><a href="https://www.xiaohongshu.com/explore/69e6e59f0000000023005234" target="_blank" rel="noopener">小红书 · 点单实测 ↗</a><button data-act="copy" data-k="长沙鸡尾酒吧探店-黑水 https://www.xiaohongshu.com/explore/69e6e59f0000000023005234">复制标题与网址</button></div></details>`
 function index3(i){
  const old=oldtown(),alt=st.alley4
  const list=i===0?(old?['wuyi','tai','jia']:['xiang','wuyi']):days[i].filter(x=>x!==(alt?'wen':'nan'))
@@ -825,7 +826,7 @@ function index3(i){
  return '<div class="gazette">'+header+dayLinks(i)+'<div class="wrap">'+entry+'<div class="pages3">'+list.map(id=>{
  const g=stops[id],k=SIGHTS.find(x=>x[1]===g[4])?.[0],n=pair4[id],t=(id==='wuyi'?(old?'出站后':'出馆后'):id==='tai'?'午饭':id==='jia'?'顺路':id==='nan'?'19:10':g[2].slice(0,5))
  const hint=id==='wuyi'&&old?'长沙南站坐 2 号线直达':id==='du'&&alt?'从南门口往江边走约 830 米':hops4[id]
- return '<div class="row4"><button class="stop3" data-go="#visit-'+id+'"><span'+(/^\d/.test(t)?'':' class="w"')+'>'+t+'</span><strong>'+g[1].replace(' · 东方红广场','').replace(' · 岳麓山南门','')+'<small>'+hint+'</small></strong>'+ic('right')+'</button>'+(n?'<button class="snack4" data-go="#food'+pad(n)+'"><i>'+(id==='xiang'?'入馆前':'吃')+'</i><b>'+SHOPS[n][0]+'</b><span>'+time4(k,n)+'</span></button>':'')+'</div>'
+ return (id==='dong'?bar14:'')+'<div class="row4"><button class="stop3" data-go="#visit-'+id+'"><span'+(/^\d/.test(t)?'':' class="w"')+'>'+t+'</span><strong>'+g[1].replace(' · 东方红广场','').replace(' · 岳麓山南门','')+'<small>'+hint+'</small></strong>'+ic('right')+'</button>'+(n?'<button class="snack4" data-go="#food'+pad(n)+'"><i>'+(id==='xiang'?'入馆前':'吃')+'</i><b>'+SHOPS[n][0]+'</b><span>'+time4(k,n)+'</span></button>':'')+'</div>'
  }).join('')+'</div><button class="wide3" data-go="#'+['evening','river','return'][i]+'">'+['接着看夜游','明早去橘子洲','取行李和返程'][i]+' '+ic('right')+'</button><div class="also4"><button data-go="#'+['sat','night','sun'][i]+'">完整时间表</button><button data-go="#map-1">夜游与酒店地图</button><a href="./taste.html">觅食笔记</a></div></div></div>'
 }
 function visit(g){
